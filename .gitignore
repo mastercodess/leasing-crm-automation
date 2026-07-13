@@ -1,0 +1,45 @@
+# ─── Secrets & credentials (NEVER commit) ───────────────────────────
+.env
+.env.*
+!.env.example
+credentials/
+*.pem
+key.pem
+
+# Persisted browser sessions = live authenticated CRM cookies
+.browser_state/
+.browser_state_dar/
+
+# ─── Python ─────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ─── Runtime output ─────────────────────────────────────────────────
+downloads/
+screenshots/
+logs/
+*.log
+
+# ─── Real business / tenant data (kept local only) ──────────────────
+# Operational SOP folder: real rent rolls, CRM screenshots, deployed URLs
+CRMIQ Basic Processes/
+# Scraped dashboard dumps (real applicant names / guest-card IDs)
+applicants/discovery_out/
+# Scraped guest-card HTML/screenshots (real tenant data)
+guest_card_header/
+# User-maintained master rent roll source files
+data/
+rent_roll/*.xlsx
+rent_roll/*.pdf
+*.docx
+
+# ─── Editor / OS / tooling cruft ────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.claude/

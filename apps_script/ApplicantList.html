@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maple Court Move-In Checklists</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f7f6f3;
+            padding: 20px;
+            color: #37352f;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+
+        .subtitle {
+            color: #787774;
+            margin-bottom: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid #e9e9e7;
+            background: white;
+            color: #37352f;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn:hover {
+            background: #f1f1ef;
+            border-color: #2e7d32;
+        }
+
+        .btn-primary {
+            background: #2e7d32;
+            color: white;
+            border-color: #2e7d32;
+        }
+
+        .btn-primary:hover {
+            background: #266028;
+        }
+
+        .applicant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .applicant-card {
+            border: 1px solid #e9e9e7;
+            border-radius: 6px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .applicant-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #2e7d32;
+        }
+
+        .applicant-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .applicant-id {
+            font-size: 13px;
+            color: #787774;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9e9e7;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2e7d32;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #2e7d32;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e9e9e7;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #787774;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #787774;
+        }
+
+        /* Checklist View Styles */
+        #checklistView {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            font-size: 14px;
+            color: #2e7d32;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .save-status {
+            font-size: 13px;
+            color: #787774;
+            padding: 8px 12px;
+            background: #f7f6f3;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .save-status.saving {
+            color: #ff9800;
+        }
+
+        .save-status.saved {
+            color: #2e7d32;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .section-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2e7d32;
+            min-width: 28px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 8px 8px 38px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            position: relative;
+        }
+
+        .checklist-item:hover {
+            background: #f1f1ef;
+        }
+
+        .checklist-item.checked {
+            opacity: 0.5;
+        }
+
+        .checklist-item.checked .item-text {
+            text-decoration: line-through;
+            color: #787774;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #e3e2e0;
+            border-radius: 3px;
+            position: absolute;
+            left: 8px;
+            top: 10px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: #2e7d32;
+            border-color: #2e7d32;
+        }
+
+        .checklist-item.checked .checkbox::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .item-text {
+            font-size: 15px;
+            user-select: none;
+        }
+
+        .sub-item {
+            padding-left: 58px;
+        }
+
+        .input-field {
+            flex: 1;
+            margin-left: 8px;
+            padding: 6px 10px;
+            border: 1px solid #e9e9e7;
+            border-radius: 3px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #2e7d32;
+        }
+
+        .checklist-item.with-input {
+            align-items: center;
+        }
+
+        .checklist-item.with-input .item-text {
+            min-width: 110px;
+            flex-shrink: 0;
+        }
+
+        .footer-note {
+            padding: 16px;
+            background: #fff9e6;
+            border-left: 4px solid #ffb300;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #5f4c00;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e9e9e7;
+            padding-bottom: 10px;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            border: 1px solid #e9e9e7;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #787774;
+            border-radius: 4px;
+            transition: all 0.15s ease;
+        }
+
+        .nav-tab:hover {
+            background: #f1f1ef;
+            color: #37352f;
+        }
+
+        .nav-tab.active {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- List View -->
+    <div id="listView" class="container">
+        <h1>🏢 Maple Court Move-In Checklists</h1>
+        <p class="subtitle">Manage all approved applicant move-in checklists</p>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <a href="?page=applications" class="nav-tab" id="navApplicationsBtn" style="text-decoration: none; display: inline-block;">
+                Applications
+            </a>
+            <span class="nav-tab active" style="cursor: default;">
+                Move-In Checklists
+            </span>
+        </div>
+        
+        <div class="header-actions">
+            <button class="btn btn-primary" id="btnNewApplicant">+ New Applicant</button>
+            <button class="btn" id="btnRefreshList">🔄 Refresh</button>
+            <button class="btn" id="btnOpenSpreadsheet">📊 View Spreadsheet</button>
+            <button class="btn btn-danger" id="btnDebug">🐞 Debug</button>
+            <button class="btn btn-danger" id="btnDiagnose">🔍 Diagnose ID</button>
+        </div>
+        <div id="applicantList" class="loading">Loading applicants...</div>
+    </div>
+
+    <!-- Checklist View -->
+    <div id="checklistView" class="container">
+        <span class="back-link" id="backLink">← Back to All Checklists</span>
+        <h1>Approved Applicant Move-In Checklist</h1>
+        <p class="subtitle" id="applicantName">Loading...</p>
+        <div class="save-status" id="saveStatus">Ready</div>
+
+        <div style="margin: 20px 0; padding: 16px; background: #f7f6f3; border-radius: 4px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="font-size: 13px; font-weight: 500;">Progress</span>
+                <span style="font-size: 13px; font-weight: 600; color: #2e7d32;">
+                    <span id="completed">0</span> / <span id="total">0</span> completed
+                </span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="checklistContent"></div>
+    </div>
+
+    <!-- New Applicant Modal -->
+    <div id="newApplicantModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Create New Applicant</h2>
+            <div class="form-group">
+                <label class="form-label">Applicant ID *</label>
+                <input type="text" id="newApplicantId" class="form-input" placeholder="e.g., A_Doe_010125">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Resident Name *</label>
+                <input type="text" id="newResidentName" class="form-input" placeholder="e.g., Jane Doe">
+            </div>
+            <div class="modal-actions">
+                <button class="btn" id="btnCancelModal">Cancel</button>
+                <button class="btn btn-primary" id="btnCreateApplicant">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let applicants = [];
+        let spreadsheetUrl = '';
+        let currentApplicantId = null;
+        let saveTimeout;
+
+        window.onload = function () {
+            console.log('=== APPLICANTLIST.HTML LOADED - VERSION 6 ===');
+            console.log('Page loaded, starting initialization...');
+
+            // Test if google.script.run is available
+            if (typeof google === 'undefined' || typeof google.script === 'undefined') {
+                console.error('google.script.run is not available!');
+                document.getElementById('applicantList').innerHTML = '<div class="loading">Error: Google Apps Script not loaded properly.<br>Try refreshing the page.</div>';
+                return;
+            }
+
+            console.log('google.script.run is available, loading data...');
+            
+            // Setup event listeners
+            setupEventListeners();
+            
+            loadApplicants();
+            loadSpreadsheetUrl();
+        };
+
+        function setupEventListeners() {
+            console.log('setupEventListeners called');
+            // Navigation - now using <a> tag, no JavaScript needed for navigation
+            // Just log that it's a link
+            console.log('Navigation tab is now a direct link - no JS handler needed');
+
+            // Back link in checklist view
+            document.getElementById('backLink').addEventListener('click', showListView);
+
+            // Buttons
+            document.getElementById('btnNewApplicant').addEventListener('click', showNewApplicantModal);
+            document.getElementById('btnRefreshList').addEventListener('click', refreshList);
+            document.getElementById('btnOpenSpreadsheet').addEventListener('click', openSpreadsheet);
+            document.getElementById('btnDebug').addEventListener('click', showDebugInfo);
+            document.getElementById('btnDiagnose').addEventListener('click', runDiagnostics);
+
+            // Modal buttons
+            document.getElementById('btnCancelModal').addEventListener('click', closeNewApplicantModal);
+            document.getElementById('btnCreateApplicant').addEventListener('click', createNewApplicant);
+        }
+
+        function loadSpreadsheetUrl() {
+            google.script.run.withSuccessHandler(function (url) {
+                spreadsheetUrl = url;
+            }).getSpreadsheetUrl();
+        }
+
+        function loadApplicants() {
+            console.log('loadApplicants() called');
+            document.getElementById('applicantList').innerHTML = '<div class="loading">Loading applicants...</div>';
+
+            // Set a timeout in case the call hangs
+            const timeout = setTimeout(function() {
+                console.warn('getAllApplicants() call timed out after 10 seconds');
+                const container = document.getElementById('applicantList');
+                container.innerHTML = '<div class="loading">Loading is taking longer than expected...<br>This might be the first load. Please wait.<br><button class="btn" id="retryBtn1">Retry</button></div>';
+                document.getElementById('retryBtn1').addEventListener('click', loadApplicants);
+            }, 10000);
+
+            google.script.run
+                .withSuccessHandler(function (data) {
+                    clearTimeout(timeout);
+                    console.log('getAllApplicants SUCCESS:', data);
+                    console.log('Data type:', typeof data);
+                    console.log('Is array?', Array.isArray(data));
+                    
+                    // If data is not an array, wrap it in one or convert it
+                    if (!Array.isArray(data)) {
+                        console.warn('Data is not an array, converting...');
+                        if (data && typeof data === 'object') {
+                            // If it's a single object, wrap it in an array
+                            data = [data];
+                        } else {
+                            data = [];
+                        }
+                    }
+                    
+                    if (!data) {
+                        console.error('Received null/undefined data');
+                        data = [];
+                    }
+                    if (data.length === 0) {
+                        console.warn('Received empty data array (no applicants yet)');
+                    }
+                    applicants = data || [];
+                    console.log('Final applicants array:', applicants);
+                    renderApplicants();
+                })
+                .withFailureHandler(function (error) {
+                    clearTimeout(timeout);
+                    console.error('getAllApplicants FAILED:', error);
+                    const container = document.getElementById('applicantList');
+                    container.innerHTML = '<div class="loading">Error loading applicants:<br>' + error.message + '<br><button class="btn" id="retryBtn2">Retry</button></div>';
+                    document.getElementById('retryBtn2').addEventListener('click', loadApplicants);
+                })
+                .getAllApplicants();
+
+            console.log('getAllApplicants() called, waiting for response...');
+        }
+
+        function renderApplicants() {
+            console.log('renderApplicants() called with:', applicants);
+            console.log('applicants.length:', applicants.length);
+            console.log('First applicant:', applicants[0]);
+            const container = document.getElementById('applicantList');
+
+            // Handle null or undefined
+            if (!applicants || applicants.length === 0) {
+                container.innerHTML = '<div class="empty-state"><h2>No applicants yet</h2><p>Click "New Applicant" to create your first checklist</p></div>';
+                return;
+            }
+
+            try {
+                const grid = document.createElement('div');
+                grid.className = 'applicant-grid';
+                
+                applicants.forEach(applicant => {
+                    const progressStr = String(applicant.progress || '0/0');
+                    const parts = progressStr.split('/');
+                    const checked = parts.length === 2 ? parseFloat(parts[0]) : 0;
+                    const total = parts.length === 2 ? parseFloat(parts[1]) : 0;
+                    const percentage = total > 0 ? (checked / total) * 100 : 0;
+
+                    const card = document.createElement('div');
+                    card.className = 'applicant-card';
+                    card.innerHTML = `
+                        <div class="applicant-name">${applicant.residentName || 'Unnamed'}</div>
+                        <div class="applicant-id">ID: ${applicant.id}</div>
+                        ${applicant.unitNumber ? `<div style="font-size: 13px; color: #787774;">Unit: ${applicant.unitNumber}</div>` : ''}
+                        ${applicant.moveInDate ? `<div style="font-size: 13px; color: #787774;">Move-In: ${applicant.moveInDate}</div>` : ''}
+                        <div class="progress-bar"><div class="progress-fill" style="width: ${percentage}%"></div></div>
+                        <div class="progress-text">${applicant.progress} completed</div>
+                        <button class="delete-btn" data-id="${applicant.id}">Delete</button>
+                    `;
+                    
+                    // Add click handler to card
+                    card.addEventListener('click', function() {
+                        showChecklistView(applicant.id);
+                    });
+                    
+                    // Add click handler to delete button
+                    const deleteBtn = card.querySelector('.delete-btn');
+                    deleteBtn.addEventListener('click', function(event) {
+                        event.stopPropagation();
+                        deleteApplicant(applicant.id);
+                    });
+                    
+                    grid.appendChild(card);
+                });
+                
+                container.innerHTML = '';
+                container.appendChild(grid);
+            } catch (e) {
+                console.error('Error rendering applicants:', e);
+                container.innerHTML = `<div class="loading">Error rendering list: ${e.message}</div>`;
+            }
+        }
+
+        function showChecklistView(applicantId) {
+            currentApplicantId = String(applicantId).trim();
+            document.getElementById('listView').style.display = 'none';
+            document.getElementById('checklistView').style.display = 'block';
+            loadChecklistData(currentApplicantId);
+        }
+
+        let checklistLoaded = false;
+
+        function showListView() {
+            // Soft navigation instead of reload
+            document.getElementById('checklistView').style.display = 'none';
+            document.getElementById('listView').style.display = 'block';
+            currentApplicantId = null;
+            loadApplicants(); // Refresh list to update progress bars
+        }
+
+        function showChecklistView(applicantId) {
+            currentApplicantId = String(applicantId).trim();
+            checklistLoaded = false; // Reset flag
+            document.getElementById('listView').style.display = 'none';
+            document.getElementById('checklistView').style.display = 'block';
+            loadChecklistData(currentApplicantId);
+        }
+
+        function loadChecklistData(applicantId) {
+            console.log('loadChecklistData calling for:', applicantId);
+            document.getElementById('checklistContent').innerHTML = '<div class="loading">Loading checklist...</div>';
+
+            google.script.run.withSuccessHandler(function (data) {
+                if (!data) {
+                    document.getElementById('checklistContent').innerHTML = '<div class="loading">Error: Applicant not found (ID: ' + applicantId + ')</div>';
+                    checklistLoaded = false;
+                    return;
+                }
+                if (data.error) {
+                    // Display the verbose log from the backend
+                    document.getElementById('checklistContent').innerHTML = '<div class="loading" style="white-space: pre-wrap; font-family: monospace; text-align: left;">Search Report:\n' + data.error + '</div>';
+                    checklistLoaded = false;
+                    return;
+                }
+                document.getElementById('applicantName').textContent = data.residentName || data.id;
+                renderChecklist(data);
+                checklistLoaded = true; // Mark as loaded
+            }).withFailureHandler(function (error) {
+                document.getElementById('checklistContent').innerHTML = '<div class="loading">Error: ' + error.message + '</div>';
+                checklistLoaded = false;
+            }).getApplicantData(applicantId);
+        }
+
+        function renderChecklist(data) {
+            const html = `
+                <div class="content">
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">1.</span>
+                            <h2 class="section-title">Confirm Details</h2>
+                        </div>
+                        <div class="checklist-item with-input" data-item="0">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Resident Name:</span>
+                            <input type="text" class="input-field" placeholder="First and Last Name" data-field="residentName" value="${data.fields.residentName || ''}">
+                        </div>
+                        <div class="checklist-item with-input" data-item="1">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Move In Date:</span>
+                            <input type="text" class="input-field" placeholder="MM/DD/YYYY" data-field="moveInDate" value="${data.fields.moveInDate || ''}">
+                        </div>
+                        <div class="checklist-item with-input" data-item="2">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Unit Number:</span>
+                            <input type="text" class="input-field" placeholder="Enter Unit Number" data-field="unitNumber" value="${data.fields.unitNumber || ''}">
+                        </div>
+                        <div class="checklist-item with-input" data-item="3">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Pets:</span>
+                            <input type="text" class="input-field" placeholder="Yes/No, Breed, Name, ESA?" data-field="pets" value="${data.fields.pets || ''}">
+                        </div>
+                        <div class="checklist-item with-input" data-item="4">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Parking:</span>
+                            <input type="text" class="input-field" placeholder="Space Number or None" data-field="parking" value="${data.fields.parking || ''}">
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">2.</span>
+                            <h2 class="section-title">Parking Setup</h2>
+                        </div>
+                        <div class="checklist-item" data-item="5">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Assign parking in Parking Tracker</span>
+                        </div>
+                        <div class="checklist-item" data-item="6">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Assign parking as a rentable item in CRM</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">3.</span>
+                            <h2 class="section-title">Welcome Home Email</h2>
+                        </div>
+                        <div class="checklist-item" data-item="7">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Find mailbox number</span>
+                        </div>
+                        <div class="checklist-item" data-item="8">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Generate & attach Move-In Report on Yardi Voyager</span>
+                        </div>
+                        <div class="checklist-item" data-item="9">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Attach Domuso Flyer</span>
+                        </div>
+                        <div class="checklist-item" data-item="10">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Send Welcome Home Email</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">4.</span>
+                            <h2 class="section-title">Lease Documents</h2>
+                        </div>
+                        <div class="checklist-item" data-item="11">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Generate and send lease</span>
+                        </div>
+                        <div class="checklist-item" data-item="12">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Receive lease signature by all leaseholders</span>
+                        </div>
+                        <div class="checklist-item" data-item="13">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Request countersignature from the property manager - Very Last Step (Monday-Friday Only)</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">5.</span>
+                            <h2 class="section-title">Utilities & Insurance</h2>
+                        </div>
+                        <div class="checklist-item" data-item="14">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Get LADWP account number</span>
+                        </div>
+                        <div class="checklist-item" data-item="15">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Attach LADWP account number to guest card</span>
+                        </div>
+                        <div class="checklist-item" data-item="16">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Confirm renter's insurance policy:</span>
+                        </div>
+                        <div class="checklist-item sub-item" data-item="17">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Building's liability only ($11.50/month) OR their own policy</span>
+                        </div>
+                        <div class="checklist-item sub-item" data-item="18">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Attach insurance policy to guest card uploads</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">6.</span>
+                            <h2 class="section-title">Unit Preparation</h2>
+                        </div>
+                        <div class="checklist-item" data-item="19">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Walk unit to ensure it's move-in ready</span>
+                        </div>
+                        <div class="checklist-item" data-item="20">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Communication unit cleaning with porter 48-72 hours prior to move-in</span>
+                        </div>
+                        <div class="checklist-item sub-item" data-item="21">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Contact: Unit Prep Coordinator - (555) 555-0100</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">7.</span>
+                            <h2 class="section-title">Move-In Gift</h2>
+                        </div>
+                        <div class="checklist-item" data-item="22">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Blue wrapping paper</span>
+                        </div>
+                        <div class="checklist-item" data-item="23">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Dial hand soap</span>
+                        </div>
+                        <div class="checklist-item" data-item="24">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Sponge</span>
+                        </div>
+                        <div class="checklist-item" data-item="25">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Clorox wipes</span>
+                        </div>
+                        <div class="checklist-item" data-item="26">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Freeze dried Skittles</span>
+                        </div>
+                        <div class="checklist-item" data-item="27">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Ring donut box + gift card</span>
+                        </div>
+                        <div class="checklist-item" data-item="28">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Succulent (if available)</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">8.</span>
+                            <h2 class="section-title">Move-In Folder</h2>
+                        </div>
+                        <div class="checklist-item" data-item="29">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Map of property</span>
+                        </div>
+                        <div class="checklist-item" data-item="30">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Welcome home letter</span>
+                        </div>
+                        <div class="checklist-item" data-item="31">
+                            <div class="checkbox"></div>
+                            <span class="item-text">WiFi agreement</span>
+                        </div>
+                        <div class="checklist-item" data-item="32">
+                            <div class="checkbox"></div>
+                            <span class="item-text">GoGetIt flyer</span>
+                        </div>
+                        <div class="checklist-item" data-item="33">
+                            <div class="checkbox"></div>
+                            <span class="item-text">MIMO packet (print pages 80-83 from lease)</span>
+                        </div>
+                        <div class="checklist-item" data-item="34">
+                            <div class="checkbox"></div>
+                            <span class="item-text">AMEX gift card concession addendum</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">9.</span>
+                            <h2 class="section-title">Keys</h2>
+                        </div>
+                        <div class="checklist-item" data-item="35">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Make room key fob(s)</span>
+                        </div>
+                        <div class="checklist-item" data-item="36">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Test fob(s) on room + amenities</span>
+                        </div>
+                        <div class="checklist-item" data-item="37">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Invite to ButterflyMX</span>
+                        </div>
+                        <div class="checklist-item" data-item="38">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Garage access if they got parking</span>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-header">
+                            <span class="section-number">10.</span>
+                            <h2 class="section-title">Payment Confirmation</h2>
+                        </div>
+                        <div class="checklist-item" data-item="39">
+                            <div class="checkbox"></div>
+                            <span class="item-text">Confirm move-in costs receipt with the property manager (if paid through Domuso)</span>
+                        </div>
+                        <div class="checklist-item" data-item="40">
+                            <div class="checkbox"></div>
+                            <span class="item-text">OR communicate that resident will pay with certified funds at move-in</span>
+                        </div>
+                    </div>
+
+                    <div class="footer-note">
+                        <strong>Important:</strong> the property manager only countersigns Monday-Friday. Plan accordingly.
+                    </div>
+                </div>
+            `;
+            document.getElementById('checklistContent').innerHTML = html;
+
+            // Set up event listeners
+            document.querySelectorAll('[data-item]').forEach((item, index) => {
+                if (data.checkboxes[index]) item.classList.add('checked');
+                item.addEventListener('click', function (e) {
+                    if (e.target.classList.contains('input-field')) return;
+                    this.classList.toggle('checked');
+                    updateProgress();
+                    scheduleAutoSave();
+                });
+            });
+
+            document.querySelectorAll('.input-field').forEach(field => {
+                field.addEventListener('input', scheduleAutoSave);
+                field.addEventListener('click', e => e.stopPropagation());
+            });
+
+            document.getElementById('total').textContent = '42';
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const items = document.querySelectorAll('[data-item]');
+            const checkedItems = document.querySelectorAll('[data-item].checked').length;
+            const percentage = items.length > 0 ? (checkedItems / items.length) * 100 : 0;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('completed').textContent = checkedItems;
+        }
+
+        function scheduleAutoSave() {
+            document.getElementById('saveStatus').className = 'save-status saving';
+            document.getElementById('saveStatus').textContent = 'Saving...';
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(saveData, 1000);
+        }
+
+        function saveData() {
+            const checkboxes = {};
+            document.querySelectorAll('[data-item]').forEach((item, index) => {
+                checkboxes[index] = item.classList.contains('checked');
+            });
+            const fields = {};
+            document.querySelectorAll('.input-field').forEach(field => {
+                fields[field.getAttribute('data-field')] = field.value;
+            });
+            google.script.run.withSuccessHandler(function (result) {
+                if (result.success) {
+                    document.getElementById('saveStatus').className = 'save-status saved';
+                    document.getElementById('saveStatus').textContent = '✓ Saved';
+                    setTimeout(() => {
+                        document.getElementById('saveStatus').className = 'save-status';
+                        document.getElementById('saveStatus').textContent = 'Ready';
+                    }, 2000);
+                }
+            }).saveApplicantData(currentApplicantId, checkboxes, fields);
+        }
+
+        function refreshList() { loadApplicants(); }
+        function openSpreadsheet() { window.open(spreadsheetUrl, '_blank'); }
+
+        function showDebugInfo() {
+            const btn = document.getElementById('btnDebug');
+            const originalText = btn.innerHTML;
+            btn.textContent = '...';
+
+            google.script.run.withSuccessHandler(function (info) {
+                btn.innerHTML = originalText;
+                const msg = [
+                    '--- DEBUG INFO ---',
+                    'Spreadsheet ID: ' + (info.spreadsheetId || 'N/A'),
+                    'Total Rows (Raw Data): ' + (info.totalRows || 0),
+                    'Applicants Built (Server): ' + (info.applicantsConstructed || 0),
+                    '',
+                    'First Constructed Applicant:',
+                    JSON.stringify(info.sampleApplicant || {}),
+                    '',
+                    'Error: ' + (info.error || 'None')
+                ].join('\n');
+                alert(msg);
+                console.log('Debug Info:', info);
+            }).withFailureHandler(function (err) {
+                alert('Debug failed: ' + err.message);
+                btn.innerHTML = originalText;
+            }).getDebugInfo();
+        }
+
+        function runDiagnostics() {
+            const inputId = prompt("Enter Applicant ID to diagnose:", currentApplicantId || "");
+            if (!inputId) return;
+
+            const btn = document.getElementById('btnDiagnose');
+            const originalText = btn.textContent;
+            btn.textContent = "Running...";
+            btn.disabled = true;
+
+            google.script.run.withSuccessHandler(function (report) {
+                alert(report);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }).withFailureHandler(function (err) {
+                alert("Diagnostics Failed: " + err.message);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }).diagnoseApplicant(inputId);
+        }
+        function showNewApplicantModal() {
+            document.getElementById('newApplicantModal').classList.add('active');
+            document.getElementById('newApplicantId').value = '';
+            document.getElementById('newResidentName').value = '';
+        }
+        function closeNewApplicantModal() { document.getElementById('newApplicantModal').classList.remove('active'); }
+        function createNewApplicant() {
+            const applicantId = document.getElementById('newApplicantId').value.trim();
+            const residentName = document.getElementById('newResidentName').value.trim();
+            if (!applicantId || !residentName) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            google.script.run.withSuccessHandler(function (result) {
+                if (result.success) {
+                    closeNewApplicantModal();
+                    loadApplicants();
+                    alert('Applicant created successfully!');
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            }).createApplicant(applicantId, residentName);
+        }
+        function deleteApplicant(applicantId) {
+            if (!confirm('Are you sure you want to delete this applicant?')) return;
+            google.script.run.withSuccessHandler(function (result) {
+                if (result.success) {
+                    loadApplicants();
+                    alert('Applicant deleted successfully');
+                }
+            }).deleteApplicant(applicantId);
+        }
+        setInterval(() => { if (currentApplicantId) saveData(); }, 30000);
+    </script>
+</body>
+
+</html>

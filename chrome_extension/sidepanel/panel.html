@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leasing Checklist</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <div id="ctx">
+        <div id="ctx-name">Leasing Checklist</div>
+        <div id="ctx-meta"></div>
+      </div>
+      <div id="tabs" hidden>
+        <button class="tab" id="tab-applicant" type="button">Applicant</button>
+        <button class="tab" id="tab-movein" type="button">Move-in</button>
+      </div>
+      <div id="statusline">
+        <span id="progress-chip" hidden></span>
+        <span id="savepill" class="savepill">Ready</span>
+      </div>
+    </header>
+
+    <main id="content">
+      <div id="blank" class="blank">Open a qualifying CRM IQ guest card to begin.</div>
+      <div id="body" hidden></div>
+    </main>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+</html>

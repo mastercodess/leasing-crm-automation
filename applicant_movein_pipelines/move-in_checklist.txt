@@ -1,0 +1,58 @@
+Here are all the checklist items exported as plain text:
+
+**1. Confirm Details**
+- Resident Name: John Doe
+- Move In Date: MM/DD/YYYY
+- Unit Number: Enter Unit Number
+- Pets: Yes/No, Breed, Name, ESA?
+- Parking: Space Number or None or Waitlist Number
+
+**2. Parking Setup**
+- Assign parking in Parking Tracker
+- Assign parking as a rentable item in CRM
+- Find mailbox number
+
+**3. Welcome Home Email**
+- Generate & attach Move-In Report on Yardi Voyager
+- Attach Domuso Flyer
+- Send Welcome Home Email
+
+**4. Lease Documents**
+- Generate and send lease
+- Receive lease signature by all leaseholders
+- Request countersignature from the property manager - Very Last Step (Monday-Friday Only)
+
+**5. Utilities & Insurance**
+- Get LADWP account number
+- Attach LADWP account number to guest card
+- Confirm renter's insurance policy: Building's liability only ($11.50/month) OR their own policy
+- Attach insurance policy to guest card uploads
+
+**6. Unit Preparation**
+- Walk unit to ensure it's move-in ready (all appliances work, AC works, no leaks in dishwasher or washing machine, no major damages to unit)
+- Communicate unit cleaning with porter 48-72 hours prior to move-in
+- Contact: Unit Prep Coordinator - (555) 555-0100
+
+**7. Move-In Gift**
+- Blue wrapping paper
+- Dial hand soap
+- Sponge
+- Clorox wipes
+- Freeze dried Skittles
+- Ring donut box + gift card
+
+**8. Move-In Folder**
+- Map of property
+- Welcome home letter
+- WiFi agreement
+- MIMO packet (print pages 80-83 from lease)
+
+**9. Keys**
+- Make room key fob(s)
+- Test fob(s) on room + amenities
+- Invite to ButterflyMX
+- Garage access if they got parking
+
+**10. Payment Confirmation**
+- Confirm move-in costs receipt with the property manager (if paid through Domuso)
+- OR communicate that resident will pay with certified funds at move-in

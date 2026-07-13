@@ -1,0 +1,65 @@
+Applicant Checklist
+Application 
+- Application completed by all applicants 
+- SSN for all applicants
+- $55/applicant paid
+Two Dots
+- ID verification by all applicants
+- Income verification by all applicants
+- Credit Report
+- Criminal Report
+- Eviction Report
+Income Verification 
+- Submitted all income documents as required by the community's Rental Selection Criteria
+Rental Verification
+- Full PDF of ledger provided
+- OR Rental Verification form received by their property manager 
+- OR exempt (homeowner, lives with parents, lives with someone and not on lease)
+Pets (if applicable)
+- Provided most recent vaccination records for all pets/animals
+- Provided valid ESA letter/service animal documentation for all service animals
+
+
+Everything on that checklist is pretty static except for a few the requirements:
+
+For Pets:
+if no pets, then no documentation necessary
+If yes pets -> ESA? Service Animal? N/A?
+- if yes ESA, then we need ESA letter
+- if no ESA, then we need pet's most recent vaccination records
+- if yes service animal, then we need service animal documentation
+- if no service animal, then we need pet's most recent vaccination records
+
+For Rental Verification:
+If not renting, then upload reason for no rental verification (homeowner, living with friends/family and not renting)
+If on a lease or renting, then attain either one of these two:
+- Get signed rental verification from landlord/property management team
+- Get full ledger for full residence duration showing balance column including all charges and all payments made
+
+For Income Verification
+If W2 Employee, then get:
+1. Last 1 month of paystubs downloaded directly from your employer portal (no photos or photocopies accepted)
+2. Last 3 months of bank statements (no photos or photocopies accepted) OR link bank account to Two Dots where they receive wages
+
+If New W2 Employee with Offer Letter, then get:
+1. Signed offer letter PDF from applicant's employer (must show name, title, hours expected to work, hourly/salary wage, start date)
+2. Contact information to applicant's employer’s HR department (email)
+
+If Self-Employed paid through personal bank account, then get:
+1. Last 3 months of personal bank statements showing an average ending balance of at least 12 months rent (no photos or photocopies accepted)
+2. Filed tax documents for the prior year  . Any of the following tax documents will be accepted and can be retrieved from https://www.irs.gov/individuals/get-transcript
+* Tax Return Transcript
+* OR Account Transcript
+* OR Record of Account Transcript
+
+If Self-Employed/Business Owner paid through business bank account, then get:
+1. Last 3 months of business bank statements showing an average ending balance of at least 12 months rent per owner (no photos or photocopies accepted)
+2. Business’s Articles of Organization
+3. Filed business tax documents for the prior year. Any of the following tax documents will be accepted and can be retrieved from https://www.irs.gov/businesses/get-a-business-tax-transcript
+* Business Tax Return Transcript
+* OR Business Account Transcript
+* OR Business Record of Account Transcript
+
+If Retired or qualifying through personal savings, then get:
+1. Last 3 months of bank statements showing an average ending balance of at least 12 months rent (no photos or photocopies accepted)
+2. Proof of retirement, trust fund, or investment income (social security, welfare, disability, etc)

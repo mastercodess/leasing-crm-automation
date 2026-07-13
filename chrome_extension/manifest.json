@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Leasing Checklist",
+  "version": "0.1.0",
+  "description": "Applicant & move-in checklists for a leasing community, shown on qualifying CRM IQ guest cards.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "sidePanel",
+    "identity",
+    "identity.email",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.elevate.cafe/*",
+    "https://sheets.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Leasing Checklist \u2014 click to open"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.elevate.cafe/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "oauth2": {
+    "client_id": "YOUR_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/spreadsheets",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  }
+}
